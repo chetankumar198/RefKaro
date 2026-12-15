@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ================== BASE ================== */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #020617;
+  overflow-x: hidden;
+}
+
+/* ================== GPU PERFORMANCE ================== */
+
+.gpu-layer {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* ================== 3D SYSTEM ================== */
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.parallax-card {
+  transform-style: preserve-3d;
+}
+
+.parallax-layer {
+  transform: translateZ(40px);
+}
+
+.depth-shadow {
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* ================== HOLOGRAPHIC GRID ================== */
+
+.hologrid {
+  background-image:
+    linear-gradient(rgba(99,102,241,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridDrift 30s linear infinite;
+}
+
+@keyframes gridDrift {
+  from { transform: translate(0,0); }
+  to { transform: translate(60px, 60px); }
+}
+
+/* ================== NEURAL NODES ================== */
+
+.node {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px rgba(99,102,241,0.4);
+}
+
+/* ================== NEURON PULSE ================== */
+
+@keyframes neuronPulse {
+  0% { transform: scale(0.6); opacity: .3; }
+  50% { transform: scale(1.3); opacity: .9; }
+  100% { transform: scale(0.6); opacity: .3; }
+}
+
+.animate-neuronPulse {
+  animation: neuronPulse 4s ease-in-out infinite;
+}
+
+/* ================== NEURAL BEAMS ================== */
+
+@keyframes neuralBeam {
+  0% { opacity: 0; transform: scaleX(0); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+.animate-neuralBeam {
+  transform-origin: left;
+  animation: neuralBeam 3.5s ease-in-out infinite;
+}
+
+/* ================== ORBIT SYSTEM ================== */
+
+@keyframes userOrbit {
+  0% { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+}
+
+.animate-userOrbit {
+  animation: userOrbit 18s linear infinite;
+}
+
+@keyframes providerOrbit {
+  0% { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  100% { transform: rotate(-360deg) translateX(120px) rotate(360deg); }
+}
+
+.animate-providerOrbit {
+  animation: providerOrbit 22s linear infinite;
+}
+
+/* ================== DEAL PACKET ================== */
+
+@keyframes dealTravel {
+  0% { transform: translate(-300px,200px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translate(300px,-200px); opacity: 0; }
+}
+
+.animate-dealTravel {
+  animation: dealTravel 6s linear infinite;
+}
+
+/* ================== WIN PULSE ================== */
+
+@keyframes winPulse {
+  0% { transform: scale(0.7); opacity: .4; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.animate-winPulse {
+  animation: winPulse 4s ease-out infinite;
+}
+
+/* ================== LIVE TRACKING DOT ================== */
+
+@keyframes trackDot {
+  0% { transform: translateX(-180px); }
+  100% { transform: translateX(180px); }
+}
+
+.animate-trackDot {
+  animation: trackDot 5s linear infinite alternate;
+}
+
+/* ================== CARD FLOAT ================== */
+
+@keyframes cardFloat {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-14px); }
+}
+
+.animate-cardFloat {
+  animation: cardFloat 6s ease-in-out infinite alternate;
+}
+
+/* ================== GRADIENT FLOW ================== */
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.animate-gradientMove {
+  background-size: 300% 300%;
+  animation: gradientMove 6s ease infinite;
+}
+
+/* ================== MAGNETIC BUTTON ================== */
+
+.magnetic-btn {
+  transition: transform 0.15s ease-out;
+}
+
+/* ================== MOBILE GESTURE ================== */
+
+.gesture-card {
+  touch-action: none;
+  transition: transform 0.18s ease-out;
+}
+@keyframes floatGlow {
+  0% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-40px) translateX(30px); }
+  100% { transform: translateY(0px) translateX(0px); }
+}
+.dropdown-item {
+  @apply w-full flex items-center gap-3 px-4 py-3 text-sm text-left hover:bg-gray-100;
+}
